@@ -23,8 +23,8 @@ jobs:
       WEBSITE_URL: https://practicesoftwaretesting.com
       API_URL: https://api.practicesoftwaretesting.com
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -38,7 +38,7 @@ jobs:
         run: npx playwright test --project=${{ inputs.playwrightProjectName }} --reporter=html
       - name: Upload HTML report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.htmlReportNamePrefix }}--attempt-${{ github.run_attempt }}
           path: playwright-report
