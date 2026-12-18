@@ -2,19 +2,19 @@ version: 2
 multi-ecosystem-groups:
   all-dependency-updates:
     schedule:
-      interval: weekly
+      interval: monthly
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     patterns:
       - "*"
     multi-ecosystem-group: all-dependency-updates
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     patterns:
       - "*"
     multi-ecosystem-group: all-dependency-updates
