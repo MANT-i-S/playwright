@@ -1,0 +1,25 @@
+name: Full
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    uses: ./.github/workflows/run-suite.yml
+    with:
+      playwrightProjectName: smoke
+      htmlReportNamePrefix: html-report-full-smoke
+
+  regression:
+    needs: smoke
+    uses: ./.github/workflows/run-suite.yml
+    with:
+      playwrightProjectName: regression
+      htmlReportNamePrefix: html-report-full-regression

@@ -1,0 +1,23 @@
+{
+  "name": "playwright-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright tests for the Practice Software Testing shop. Smoke, regression, and full are separate GitHub Actions workflows.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=smoke",
+    "test:regression": "playwright test --project=regression",
+    "test:headed": "playwright test --headed",
+    "show-html-report": "playwright show-report"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
