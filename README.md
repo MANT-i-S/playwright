@@ -26,7 +26,7 @@ cp .env.example .env
 
 ## GitHub Actions
 
-Smoke, Regression, and Full are started by hand from the Actions tab. A push does not start them.
+Smoke, Regression, and Full are started by hand from the Actions tab. A push does not start them. A Dependabot pull request starts Full.
 
 - **Smoke** runs the smoke suite.
 - **Regression** runs the regression suite.
