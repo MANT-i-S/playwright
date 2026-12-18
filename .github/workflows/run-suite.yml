@@ -38,7 +38,7 @@ jobs:
         run: npx playwright test --project=${{ inputs.playwrightProjectName }} --reporter=html
       - name: Upload HTML report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.htmlReportNamePrefix }}--attempt-${{ github.run_attempt }}
           path: playwright-report
